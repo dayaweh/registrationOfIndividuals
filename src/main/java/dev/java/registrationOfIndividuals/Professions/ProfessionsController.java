@@ -1,16 +1,34 @@
 package dev.java.registrationOfIndividuals.Professions;
 
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import dev.java.registrationOfIndividuals.Users.UserModel;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("profissoes")
 public class ProfessionsController {
 
-    @GetMapping("/profissoes")
-    public String profissoes(){
-        return "Profissoes";
+    @GetMapping("/allProfession")
+    public String  allProfession(){
+        return "Professions";
     }
+
+    @PostMapping("/criar")
+    public String createProfession(){
+        return "Profession created";
+    }
+
+
+    @PutMapping("/modify")
+    public String modifyProfession(){
+        return "Profession modified";
+    }
+
+
+    @DeleteMapping("/delete")
+    public String deleteProfession(){
+        return "Profession deleted";
+    }
+
+
 }
