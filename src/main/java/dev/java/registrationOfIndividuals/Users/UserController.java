@@ -1,8 +1,6 @@
 package dev.java.registrationOfIndividuals.Users;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping
@@ -18,5 +16,36 @@ public class UserController {
     @GetMapping("/welcome")  // routes
     public String boasVindas(){
         return "Welcome to SpringBoot";
+    }
+
+
+    // add User (CREATE)
+    @PostMapping("/criar") // @PostMapping Annotation create
+    public String createUser(){
+        return "User created";
+    }
+
+    // Show users (READ)
+    @GetMapping("/all")
+    public String showALlUsers(){
+        return "Show all users";
+    }
+
+    // Show users for id (READ)
+    @GetMapping("/allId")
+    public String showALlUsersId(){
+        return "Show all users id";
+    }
+
+    // modify user data (UPDATE)
+    @PutMapping("/modifyId") // Update
+    public String modifyUserId(){
+        return "Modify User for id";
+    }
+
+    // Remove User (DELETE)
+    @DeleteMapping("/deleteUserId") // Delete
+    public String deleteUserId(){
+        return "Delete User";
     }
 }
