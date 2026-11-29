@@ -3,7 +3,7 @@ package dev.java.registrationOfIndividuals.Users;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/User")
 /*
 * Define um prefixo de URL para todos os métodos da classe. Como o seu está vazio,
 * o prefixo é a raiz /. Se você escrevesse @RequestMapping("/users"),
@@ -19,32 +19,33 @@ public class UserController {
     }
 
 
+    // Show users (READ)
+    @GetMapping("/listar")
+    public String showALlUsers(){
+        return "Show all users";
+    }
+
     // add User (CREATE)
     @PostMapping("/criar") // @PostMapping Annotation create
     public String createUser(){
         return "User created";
     }
 
-    // Show users (READ)
-    @GetMapping("/all")
-    public String showALlUsers(){
-        return "Show all users";
-    }
 
     // Show users for id (READ)
-    @GetMapping("/allId")
+    @GetMapping("/listarId")
     public String showALlUsersId(){
         return "Show all users id";
     }
 
     // modify user data (UPDATE)
-    @PutMapping("/modifyId") // Update
+    @PutMapping("/alterar") // Update
     public String modifyUserId(){
         return "Modify User for id";
     }
 
     // Remove User (DELETE)
-    @DeleteMapping("/deleteUserId") // Delete
+    @DeleteMapping("/deletar") // Delete
     public String deleteUserId(){
         return "Delete User";
     }

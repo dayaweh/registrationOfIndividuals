@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("profissoes")
 public class ProfessionsController {
 
-    @GetMapping("/allProfession")
+    @GetMapping("/listar")
     public String  allProfession(){
         return "Professions";
     }
@@ -19,13 +19,13 @@ public class ProfessionsController {
     }
 
 
-    @PutMapping("/modify")
+    @PutMapping("/alterar")
     public String modifyProfession(){
         return "Profession modified";
     }
 
 
-    @DeleteMapping("/delete")
+    @DeleteMapping("/deletar")
     public String deleteProfession(){
         return "Profession deleted";
     }
