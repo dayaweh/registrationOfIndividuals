@@ -1,6 +1,9 @@
 package dev.java.registrationOfIndividuals.Users;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/User")
@@ -13,6 +16,14 @@ import org.springframework.web.bind.annotation.*;
 * */
 public class UserController {
 
+    // Injetando o UserService
+
+    private UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
     @GetMapping("/welcome")  // routes
     public String boasVindas(){
         return "Welcome to SpringBoot";
@@ -21,8 +32,8 @@ public class UserController {
 
     // Show users (READ)
     @GetMapping("/listar")
-    public String showALlUsers(){
-        return "Show all users";
+    public List<UserModel> listUsers(){
+        return userService.listUsers();
     }
 
     // add User (CREATE)
@@ -34,8 +45,8 @@ public class UserController {
 
     // Show users for id (READ)
     @GetMapping("/listarId")
-    public String showALlUsersId(){
-        return "Show all users id";
+    public List<UserModel> listUsersById(){
+        return userService.listUsersById();
     }
 
     // modify user data (UPDATE)
