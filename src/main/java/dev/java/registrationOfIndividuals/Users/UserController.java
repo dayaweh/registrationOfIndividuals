@@ -44,10 +44,15 @@ public class UserController {
 
 
     // Show users for id (READ)
-    @GetMapping("/listarId")
-    public List<UserModel> listUsersById(){
-        return userService.listUsersById();
+    @GetMapping("/listar/{id}")
+    public UserModel listUsersById(@PathVariable Long id){
+
+        // @PathVariable pega um valor que vem dentro da URL e coloca esse valor num parâmetro do metodo.
+
+        return userService.listUsersById(id);
     }
+
+
 
     // modify user data (UPDATE)
     @PutMapping("/alterar") // Update
