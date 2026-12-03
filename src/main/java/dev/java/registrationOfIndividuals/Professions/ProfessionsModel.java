@@ -1,5 +1,6 @@
 package dev.java.registrationOfIndividuals.Professions;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.java.registrationOfIndividuals.Users.UserModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -24,6 +25,7 @@ public class ProfessionsModel {
 
     // Uma profissão pode ter vários usuários
     @OneToMany(mappedBy = "professions")
+    @JsonIgnore
     private List<UserModel> user;
 
 
