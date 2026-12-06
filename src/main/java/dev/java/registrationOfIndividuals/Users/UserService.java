@@ -39,4 +39,10 @@ public class UserService {
      É uma classe do Java (desde o Java 8) feita para deixar explícito que um valor
       pode não existir, em vez de devolver null.
 */
+
+
+    // Criar usuario
+    public UserModel createUser(UserModel user){
+        return userRepository.save(user); // equivalente ao: INSERT TO ... VALUES(???)
+    }
 }
