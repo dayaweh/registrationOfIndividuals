@@ -20,6 +20,11 @@ public class ProfessionsController {
         return professionsService.listProfession();
     }
 
+    @GetMapping("/listar/{id}")
+    public ProfessionsModel listProfessionId(@PathVariable Long id){
+        return professionsService.listProfessionById(id);
+    }
+
     @PostMapping("/criar")
     public ProfessionsModel createProfession(@RequestBody ProfessionsModel professionsModel){
         return professionsService.createProfession(professionsModel);
@@ -32,9 +37,9 @@ public class ProfessionsController {
     }
 
 
-    @DeleteMapping("/deletar")
-    public String deleteProfession(){
-        return "Profession deleted";
+    @DeleteMapping("/deletar/{id}")
+    public void deleteProfessionId(@PathVariable Long id){
+        professionsService.deleteProfessionId(id);
     }
 
 
