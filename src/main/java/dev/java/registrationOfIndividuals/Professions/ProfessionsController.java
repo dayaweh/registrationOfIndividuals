@@ -1,21 +1,28 @@
 package dev.java.registrationOfIndividuals.Professions;
 
 
-import dev.java.registrationOfIndividuals.Users.UserModel;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("profissoes")
 public class ProfessionsController {
 
+    private final ProfessionsService professionsService;
+
+    public ProfessionsController(ProfessionsService professionsService) {
+        this.professionsService = professionsService;
+    }
+
     @GetMapping("/listar")
-    public String  allProfession(){
-        return "Professions";
+    public List<ProfessionsModel> listProfession(){
+        return professionsService.listProfession();
     }
 
     @PostMapping("/criar")
-    public String createProfession(){
-        return "Profession created";
+    public ProfessionsModel createProfession(@RequestBody ProfessionsModel professionsModel){
+        return professionsService.createProfession(professionsModel);
     }
 
 
