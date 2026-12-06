@@ -45,4 +45,10 @@ public class UserService {
     public UserModel createUser(UserModel user){
         return userRepository.save(user); // equivalente ao: INSERT TO ... VALUES(???)
     }
+
+
+    // Deletar usuario - tem que ser um metodo void
+    public void  deleteUserId(Long id){
+        userRepository.deleteById(id);
+    }
 }

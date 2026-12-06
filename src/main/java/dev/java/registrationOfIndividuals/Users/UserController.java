@@ -65,9 +65,10 @@ public class UserController {
         return "Modify User for id";
     }
 
+
     // Remove User (DELETE)
-    @DeleteMapping("/deletar") // Delete
-    public String deleteUserId(){
-        return "Delete User";
+    @DeleteMapping("/deletar/{id}") // Delete
+    public void deleteUserId(@PathVariable Long id){
+        userService.deleteUserId(id);
     }
 }
