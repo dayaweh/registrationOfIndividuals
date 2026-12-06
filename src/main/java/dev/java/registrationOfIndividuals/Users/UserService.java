@@ -47,6 +47,17 @@ public class UserService {
     }
 
 
+    // Update usuario
+    public UserModel modifyUserId(Long id, UserModel userUpdate){
+        if(userRepository.existsById(id)){
+            userUpdate.setId(id);
+            return userRepository.save(userUpdate);
+        }else {
+            return null;
+        }
+    }
+
+
     // Deletar usuario - tem que ser um metodo void
     public void  deleteUserId(Long id){
         userRepository.deleteById(id);
