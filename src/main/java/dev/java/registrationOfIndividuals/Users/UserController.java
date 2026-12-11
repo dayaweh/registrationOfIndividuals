@@ -32,7 +32,7 @@ public class UserController {
 
     // Show users (READ)
     @GetMapping("/listar")
-    public List<UserModel> listUsers(){
+    public List<UserDTO> listUsers(){
         return userService.listUsers();
     }
 
@@ -50,7 +50,7 @@ public class UserController {
 
     // Show users for id (READ)
     @GetMapping("/listar/{id}")
-    public UserModel listUsersById(@PathVariable Long id){
+    public UserDTO listUsersById(@PathVariable Long id){
 
         // @PathVariable pega um valor que vem dentro da URL e coloca esse valor num parâmetro do metodo.
 
@@ -61,7 +61,7 @@ public class UserController {
 
     // modify user data (UPDATE)
     @PutMapping("/alterar/{id}") // Update
-    public UserModel modifyUserId(@PathVariable Long id,  @RequestBody UserModel userUpdate){
+    public UserDTO modifyUserId(@PathVariable Long id,  @RequestBody UserDTO userUpdate){
         return userService.modifyUserId(id,userUpdate);
     }
 

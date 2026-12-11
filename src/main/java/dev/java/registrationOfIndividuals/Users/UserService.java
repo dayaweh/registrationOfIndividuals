@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
@@ -30,14 +31,17 @@ public class UserService {
     }
 
     // Listar usuários
-    public List<UserModel> listUsers(){
-        return  userRepository.findAll(); // Equivalente ao SELECT FROM *
+    public List<UserDTO> listUsers(){
+        List<UserModel> usuarios = userRepository.findAll();
+        return usuarios.stream()
+                .map(userMapper::map)
+                .collect(Collectors.toList());
     }
 
     // Listar usuários por ID
-    public UserModel listUsersById(Long id){
+    public UserDTO listUsersById(Long id){
         Optional<UserModel> userForId = userRepository.findById(id);
-        return userForId.orElse(null);
+        return userForId.map(userMapper::map).orElse(null);
 
         //se tiver usuário dentro do Optional, me devolve ele; se estiver vazio, me devolve null
     }
@@ -59,13 +63,15 @@ public class UserService {
 
 
     // Update usuario
-    public UserModel modifyUserId(Long id, UserModel userUpdate){
-        if(userRepository.existsById(id)){
+    public UserDTO modifyUserId(Long id, UserDTO userDTO){
+        Optional<UserModel> userExisting = userRepository.findById(id);
+        if(userExisting.isPresent()){
+            UserModel userUpdate = userMapper.map(userDTO);
             userUpdate.setId(id);
-            return userRepository.save(userUpdate);
-        }else {
-            return null;
+            UserModel userSave = userRepository.save(userUpdate);
+            return userMapper.map(userSave);
         }
+        return null;
     }
 
 
