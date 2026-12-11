@@ -38,13 +38,13 @@ public class UserController {
 
     // add User (CREATE)
     @PostMapping("/criar") // @PostMapping Annotation create
-    public UserModel createUser(@RequestBody UserModel userModel){
+    public UserDTO createUser(@RequestBody UserDTO userDTO){
 
         // @RequestBody: @RequestBody pega o corpo da requisição HTTP, que normalmente é um JSON, e transforma esse corpo num objeto Java.
         // Ou seja, ele vai pegar o objeto java UserModel, que por sua vez tem os atributos/colunas e transformar em JSON
         //É a desserialização que você viu lá no começo: o Spring, usando a biblioteca Jackson, converte o JSON em objeto automaticamente.
 
-        return userService.createUser(userModel);
+        return userService.createUser(userDTO);
     }
 
 

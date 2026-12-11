@@ -17,6 +17,14 @@ public class UserService {
     // Injetando o UserRepository
     private UserRepository userRepository;
 
+    private UserMapper userMapper;
+
+    @Autowired
+    public UserService(UserRepository userRepository, UserMapper userMapper) {
+        this.userRepository = userRepository;
+        this.userMapper = userMapper;
+    }
+
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -42,8 +50,11 @@ public class UserService {
 
 
     // Criar usuario
-    public UserModel createUser(UserModel user){
-        return userRepository.save(user); // equivalente ao: INSERT TO ... VALUES(???)
+    public UserDTO createUser(UserDTO userDTO){
+       UserModel user = userMapper.map(userDTO);// equivalente ao: INSERT TO ... VALUES(???)
+
+       user = userRepository.save(user);
+       return userMapper.map(user);
     }
 
 
