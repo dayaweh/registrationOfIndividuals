@@ -32,25 +32,25 @@ public class UserController {
 
     // Show users (READ)
     @GetMapping("/listar")
-    public List<UserModel> listUsers(){
+    public List<UserDTO> listUsers(){
         return userService.listUsers();
     }
 
     // add User (CREATE)
     @PostMapping("/criar") // @PostMapping Annotation create
-    public UserModel createUser(@RequestBody UserModel userModel){
+    public UserDTO createUser(@RequestBody UserDTO userDTO){
 
         // @RequestBody: @RequestBody pega o corpo da requisição HTTP, que normalmente é um JSON, e transforma esse corpo num objeto Java.
         // Ou seja, ele vai pegar o objeto java UserModel, que por sua vez tem os atributos/colunas e transformar em JSON
         //É a desserialização que você viu lá no começo: o Spring, usando a biblioteca Jackson, converte o JSON em objeto automaticamente.
 
-        return userService.createUser(userModel);
+        return userService.createUser(userDTO);
     }
 
 
     // Show users for id (READ)
     @GetMapping("/listar/{id}")
-    public UserModel listUsersById(@PathVariable Long id){
+    public UserDTO listUsersById(@PathVariable Long id){
 
         // @PathVariable pega um valor que vem dentro da URL e coloca esse valor num parâmetro do metodo.
 
@@ -61,7 +61,7 @@ public class UserController {
 
     // modify user data (UPDATE)
     @PutMapping("/alterar/{id}") // Update
-    public UserModel modifyUserId(@PathVariable Long id,  @RequestBody UserModel userUpdate){
+    public UserDTO modifyUserId(@PathVariable Long id,  @RequestBody UserDTO userUpdate){
         return userService.modifyUserId(id,userUpdate);
     }
 
