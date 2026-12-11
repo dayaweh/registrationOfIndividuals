@@ -35,6 +35,9 @@ public class UserModel {
    @Column(name = "age")
    private int age;
 
+   @Column(name = "Rank")
+   private String rank;
+
    // @ManyToOne, um usuário para uma missão
    @ManyToOne
    @JoinColumn(name = "profession_id") // Foreing Key
