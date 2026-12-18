@@ -20,7 +20,7 @@ public class UserController {
 
     // Injetando o UserService
 
-    private UserService userService;
+    private final UserService userService;
 
     public UserController(UserService userService) {
         this.userService = userService;
